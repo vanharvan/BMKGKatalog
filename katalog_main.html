@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InaTEWS - BMKG (Indonesia Tsunami Early Warning System)</title>
+    
+    <link rel="icon" type="image/x-icon" href="https://inatews.bmkg.go.id//favicon.ico">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    
+    <style>
+        #main-header-bg {
+            background-image: url('https://inatews.bmkg.go.id/assets_inatews/img/header2.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            height: 110px;
+            position: relative;
+        }
+        
+        .header-logo {
+            background-image: url('https://inatews.bmkg.go.id/assets_inatews/img/gabunglogo.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: left center;
+            height: 90px;
+            width: 100%;
+            max-width: 250px;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            z-index: 100;
+        }
+
+        .header-title-box {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+
+        .my-navbar {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .my-navbar .navbar-nav {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .my-navbar .nav-link {
+            font-size: 12px !important;
+            white-space: nowrap;
+            padding-left: 6px !important;
+            padding-right: 6px !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .my-navbar .nav-link i {
+            margin-right: 6px;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container my-3">
+        
+        <header id="main-header">
+            <div id="main-header-bg">
+                <a href="#" class="d-none d-md-block">
+                    <div class="header-logo"></div>
+                </a>
+                
+                <div class="header-title-box">
+                    <h4 class="m-0 font-weight-bold">INDONESIA TSUNAMI EARLY WARNING SYSTEM</h4>
+                </div>
+            </div>
+            
+            <nav class="navbar my-navbar navbar-expand-lg navbar-light bg-light">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav ml-auto" id="menu">
+                        <li class="nav-item active"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Info Terkini</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fab fa-creative-commons-sampling"></i> Gempabumi M&gt;5</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-globe-asia"></i> Gempabumi Dirasakan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-house-damage"></i> Tsunami</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-bolt"></i> Gempabumi Realtime</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-database"></i> Katalog Data</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="fas fa-desktop"></i> Versi Desktop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-language"></i> English Version</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js"></script>
+
+    <main class="py-5" style="background-color: #F1F1F1; min-height: 70vh;">
+    <div class="container">
+        
+        <div class="text-center mb-5">
+            <h2 class="font-weight-bold text-dark">KATALOG DATA GEMPABUMI DAN TSUNAMI BMKG</h2>
+            <p class="text-muted"></p>
+            <hr style="width: 800px; border-top: 3px solid #00b35c;">
+        </div>
+
+        <div class="row justify-content-center">
+            
+            <div class="col-md-5 mb-4">
+                <div class="card h-100 shadow-sm border-0 text-center p-4">
+                    <div class="card-body d-flex flex-column">
+                        <div class="text-danger mb-3">
+                            <i class="fas fa-house-damage fa-3x"></i>
+                        </div>
+                        <h4 class="card-title font-weight-bold">Katalog Gempabumi</h4>
+                        <p class="card-text text-muted flex-grow-1">
+                            Akses data historis gempabumi, parameter seismik, dan laporan dampak kejadian gempabumi di seluruh wilayah Indonesia.
+                        </p>
+                        <a href="katalog_gempa.html" class="btn btn-danger btn-block font-weight-bold mt-3 py-2">
+                            Buka Katalog Gempa <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5 mb-4">
+                <div class="card h-100 shadow-sm border-0 text-center p-4">
+                    <div class="card-body d-flex flex-column">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-water fa-3x"></i>
+                        </div>
+                        <h4 class="card-title font-weight-bold">Katalog Tsunami</h4>
+                        <p class="card-text text-muted flex-grow-1">
+                            Akses historis tsunami, parameter sumber, catatan pengamatan, dan laporan dampak kejadian tsunami di seluruh wilayah Indonesia.
+                        </p>
+                        <a href="katalog_tsunami.html" class="btn btn-primary btn-block font-weight-bold mt-3 py-2">
+                            Buka Katalog Tsunami <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div> </div>
+</main>
+
+</body>
+</html>

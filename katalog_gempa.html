@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InaTEWS - Pencarian Katalog Gempabumi</title>
+    
+    <link rel="icon" type="image/x-icon" href="https://inatews.bmkg.go.id//favicon.ico">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        body {
+            background-color: #fff;
+        }
+        #main-header-bg {
+            background-image: url('https://inatews.bmkg.go.id/assets_inatews/img/header2.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            height: 110px;
+            position: relative;
+        }
+        .header-logo {
+            background-image: url('https://inatews.bmkg.go.id/assets_inatews/img/gabunglogo.png');
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: left center;
+            height: 90px;
+            width: 100%;
+            max-width: 250px;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            z-index: 100;
+        }
+        .header-title-box {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+        .my-navbar {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .my-navbar .navbar-nav {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .my-navbar .nav-link {
+            font-size: 12px !important;
+            white-space: nowrap;
+            padding-left: 6px !important;
+            padding-right: 6px !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .my-navbar .nav-link i {
+            margin-right: 6px;
+            font-size: 14px;
+        }
+
+        /* Custom Filter Section Styles */
+        .filter-section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #0056b3;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .bounding-box-wrapper {
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        
+        /* Styling  bounding box */
+        #map-filter {
+            height: 250px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container my-3">
+        
+        <header id="main-header" class="mb-0">
+            <div id="main-header-bg">
+                <a href="index.html" class="d-none d-md-block">
+                    <div class="header-logo"></div>
+                </a>
+                <div class="header-title-box">
+                    <h4 class="m-0 font-weight-bold">INDONESIA TSUNAMI EARLY WARNING SYSTEM</h4>
+                </div>
+            </div>
+            
+            <nav class="navbar my-navbar navbar-expand-lg navbar-light bg-light">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav ml-auto" id="menu">
+                        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Info Terkini</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fab fa-creative-commons-sampling"></i> Gempabumi M&gt;5</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-globe-asia"></i> Gempabumi Dirasakan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-house-damage"></i> Tsunami</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-bolt"></i> Gempabumi Realtime</a></li>
+                        <li class="nav-item active"><a class="nav-link" href="catalogue_main.html"><i class="fas fa-database"></i> Katalog Data</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="fas fa-desktop"></i> Versi Desktop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-language"></i> English Version</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main class="p-4" style="background-color: #F1F1F1 !important;">
+            <div class="card card-body bg-white shadow-sm p-4">
+                
+                <div class="text-center mb-4">
+                    <h3 class="font-weight-bold m-0"><i class="fas fa-search-location text-danger mr-2"></i>PENCARIAN KATALOG GEMPABUMI</h3>
+                    <p class="text-muted small">Atur parameter di bawah ini untuk menyaring data historis gempabumi</p>
+                </div>
+
+                <form id="filterForm">
+                    
+                    <div class="mb-4">
+                        <div class="filter-section-title"><i class="fas fa-sliders-h mr-2"></i>1. Opsi Dasar</div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="font-weight-bold text-secondary">Magnitudo (M)</label>
+                                <div class="input-group">
+                                    <input type="number" step="0.1" class="form-control" id="minMag" placeholder="Min (Misal: 5.0)">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">s/d</span>
+                                    </div>
+                                    <input type="number" step="0.1" class="form-control" id="maxMag" placeholder="Max (Misal: 9.0)">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="font-weight-bold text-secondary">Rentang Waktu (UTC)</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="datetime-local" class="form-control" id="startDate" title="Waktu Mulai">
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="datetime-local" class="form-control" id="endDate" title="Waktu Selesai">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <label class="font-weight-bold text-secondary mb-1">Batas Wilayah Geografis (Koordinat Derajat)</label>
+                                <p class="text-muted small mb-3">Masukan nilai positif untuk lintang utara dan nilai negatif untuk lintang selatan.</p>
+                            </div>
+                            
+                            <div class="col-lg-5 mb-3 align-self-center">
+                                <div class="bounding-box-wrapper">
+                                    <div class="text-center mb-2">
+                                        <label class="small m-0 text-muted">Utara (Lat Max)</label>
+                                        <input type="number" step="0.01" min="-90" max="90" class="form-control form-control-sm mx-auto text-center geo-input" style="width:130px;" id="geoNorth" placeholder="Contoh: 6.0">
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <div class="text-center">
+                                            <label class="small m-0 text-muted">Barat (Lon Min)</label>
+                                            <input type="number" step="0.01" min="-180" max="180" class="form-control form-control-sm text-center geo-input" style="width:130px;" id="geoWest" placeholder="Contoh: 95.0">
+                                        </div>
+                                        <div class="text-center">
+                                            <label class="small m-0 text-muted">Timur (Lon Max)</label>
+                                            <input type="number" step="0.01" min="-180" max="180" class="form-control form-control-sm text-center geo-input" style="width:130px;" id="geoEast" placeholder="Contoh: 141.0">
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <label class="small m-0 text-muted">Selatan (Lat Min)</label>
+                                        <input type="number" step="0.01" min="-90" max="90" class="form-control form-control-sm mx-auto text-center geo-input" style="width:120px;" id="geoSouth" placeholder="Contoh: -11.0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-7 mb-3">
+                                <div id="map-filter"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="filter-section-title"><i class="fas fa-tools mr-2"></i>2. Opsi Lanjutan</div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="font-weight-bold text-secondary">Kedalaman (Km)</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="minDepth" placeholder="Min">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">s/d</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="maxDepth" placeholder="Max">
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="font-weight-bold text-secondary">Celah Azimut (Azimuthal Gap)</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="minGap" placeholder="Min (&deg;)">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">s/d</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="maxGap" placeholder="Max (&deg;)">
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="font-weight-bold text-secondary">Status Peninjauan</label>
+                                <select class="form-control" id="reviewStatus">
+                                    <option value="any">Semua Status (Any)</option>
+                                    <option value="automatic">Otomatis Sistem (Automatic)</option>
+                                    <option value="confirmed">Terkonfirmasi Ahli (Confirmed)</option>
+                                    <option value="relocated">Direlokasi (Relocated)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="filter-section-title"><i class="fas fa-folder-plus mr-2"></i>3. Karakteristik Kejadian</div>
+                        <div class="row pl-3">
+                            <div class="custom-control custom-checkbox custom-control-inline mr-4">
+                                <input type="checkbox" class="custom-control-input" id="typeDirasakan">
+                                <label class="custom-control-label text-dark" for="typeDirasakan">Gempabumi Dirasakan</label>
+                            </div>
+                            <div class="custom-control custom-checkbox custom-control-inline">
+                                <input type="checkbox" class="custom-control-input" id="typeMerusak">
+                                <label class="custom-control-label text-dark" for="typeMerusak">Gempabumi Merusak</label>
+                            </div>
+                            <div class="custom-control custom-checkbox custom-control-inline">
+                                <input type="checkbox" class="custom-control-input" id="typeTsunami">
+                                <label class="custom-control-label text-dark" for="typeTsunami">Gempabumi Tsunami</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="reset" id="btnReset" class="btn btn-secondary px-4 mr-2 font-weight-bold"><i class="fas fa-undo mr-2"></i>Reset</button>
+                        <button type="submit" class="btn btn-danger px-5 font-weight-bold shadow-sm"><i class="fas fa-search mr-2"></i>Cari Gempabumi</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </main>
+
+
+                
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        var mapFilter = L.map('map-filter').setView([-2.5, 118.0], 3);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(mapFilter);
+
+        var boxLayer = null;
+
+
+        function gambarBoundingBox() {
+
+            var utara   = parseFloat(document.getElementById('geoNorth').value);
+            var selatan = parseFloat(document.getElementById('geoSouth').value);
+            var timur   = parseFloat(document.getElementById('geoEast').value);
+            var barat   = parseFloat(document.getElementById('geoWest').value);
+
+
+            if (!isNaN(utara) && !isNaN(selatan) && !isNaN(timur) && !isNaN(barat)) {
+                
+
+                var BoundingBox = [[selatan, barat], [utara, timur]];
+
+
+                if (boxLayer !== null) {
+                    mapFilter.removeLayer(boxLayer);
+                }
+
+
+                boxLayer = L.rectangle(BoundingBox, {
+                    color: "#dc3545", 
+                    weight: 2, 
+                    fillColor: "#dc3545", 
+                    fillOpacity: 0.15
+                }).addTo(mapFilter);
+
+
+                mapFilter.fitBounds(BoundingBox, { padding: [10, 10] });
+            }
+        }
+
+        document.querySelectorAll('.geo-input').forEach(function(inputElement) {
+            inputElement.addEventListener('input', gambarBoundingBox);
+        });
+
+        document.getElementById('btnReset').addEventListener('click', function() {
+            if (boxLayer !== null) {
+                mapFilter.removeLayer(boxLayer);
+                boxLayer = null;
+            }
+            mapFilter.setView([-2.5, 118.0], 3); 
+        });
+
+        document.getElementById('filterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mengirimkan kueri pencarian berdasarkan koordinat yang Anda tentukan!');
+        });
+    </script>
+</body>
+</html>
